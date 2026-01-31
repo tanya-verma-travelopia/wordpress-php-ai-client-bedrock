@@ -37,55 +37,41 @@ AiClient::defaultRegistry()->registerProvider(AwsBedrockProvider::class);
 ### Generate Text
 
 ```php
-$result = AiClient::prompt('Explain quantum computing in simple terms.')
-    ->usingProvider('aws-bedrock')
-    ->usingModel('anthropic.claude-3-5-sonnet-20241022-v2:0')
+$text = AiClient::prompt( 'Explain quantum computing in simple terms.' )
+    ->usingModel( AwsBedrockProvider::model( 'anthropic.claude-3-5-sonnet-20241022-v2:0' ) )
+    ->usingMaxTokens( 1000 )
+    ->generateText();
+
+echo $text;
+```
+
+### Full Result with Metadata
+
+```php
+$result = AiClient::prompt( 'Explain quantum computing in simple terms.' )
+    ->usingModel( AwsBedrockProvider::model( 'anthropic.claude-3-5-sonnet-20241022-v2:0' ) )
+    ->usingMaxTokens( 1000 )
     ->generateTextResult();
 
-echo $result->getCandidates()[0]->getMessage()->getParts()[0]->getText();
+echo $result->toText();
+echo $result->getTokenUsage()->getTotalTokens();
 ```
 
 ### With Configuration
 
 ```php
-$result = AiClient::prompt('Hello')
-    ->usingProvider('aws-bedrock')
-    ->usingModel('anthropic.claude-3-5-sonnet-20241022-v2:0')
-    ->withSystemInstruction('You are a helpful assistant.')
-    ->withMaxTokens(1000)
-    ->withTemperature(0.7)
+$result = AiClient::prompt( 'Hello' )
+    ->usingModel( AwsBedrockProvider::model( 'anthropic.claude-3-5-sonnet-20241022-v2:0' ) )
+    ->usingSystemInstruction( 'You are a helpful assistant.' )
+    ->usingMaxTokens( 1000 )
+    ->usingTemperature( 0.7 )
     ->generateTextResult();
 ```
 
 ### Custom Region
 
-```php
-$result = AiClient::prompt('Hello')
-    ->usingProvider('aws-bedrock')
-    ->usingModel('anthropic.claude-3-5-sonnet-20241022-v2:0')
-    ->withCustomOption('region', 'eu-west-1')
-    ->generateTextResult();
-```
-
-## Development
+Set the `AWS_BEDROCK_REGION` environment variable, or fall back to `AWS_DEFAULT_REGION`:
 
 ```bash
-# Install dependencies
-composer install
-
-# Run tests
-composer test
-
-# Run linter
-composer lint
-
-# Run static analysis
-composer static-analysis
-
-# Format code
-composer format
+export AWS_BEDROCK_REGION="eu-west-1"
 ```
-
-## License
-
-MIT
