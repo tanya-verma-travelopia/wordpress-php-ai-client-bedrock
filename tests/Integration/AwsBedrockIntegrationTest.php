@@ -61,6 +61,10 @@ class AwsBedrockIntegrationTest extends TestCase {
 	 * @param string $message The message to print.
 	 */
 	private static function log( string $message ): void {
+		if ( (int) getenv( 'SHELL_VERBOSITY' ) < 1 ) {
+			return;
+		}
+
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Test output, no WordPress.
 		fwrite( STDERR, $message . "\n" );
 	}

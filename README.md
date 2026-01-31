@@ -1,6 +1,11 @@
 # PHP AI Client Bedrock
 
+![GitHub Actions](https://github.com/Aysnc-Labs/wordpress-php-ai-client-bedrock/actions/workflows/test.yml/badge.svg)
+![Maintenance](https://img.shields.io/badge/Actively%20Maintained-yes-green.svg)
+
 AWS Bedrock provider for the [WordPress PHP AI Client](https://github.com/WordPress/php-ai-client) SDK.
+
+This package was [originally contributed](https://github.com/WordPress/php-ai-client/pull/181) to the core PHP AI Client repository. The WordPress team is [decoupling all providers](https://github.com/WordPress/php-ai-client/pull/181#issuecomment-2915891498) into standalone packages ahead of WordPress 7.0 core integration, so this provider is maintained here as an independent Composer library.
 
 ## Requirements
 
@@ -31,7 +36,7 @@ Set the following environment variables:
 use WordPress\AiClient\AiClient;
 use Aysnc\WordPress\PhpAiClientBedrock\AwsBedrockProvider;
 
-AiClient::defaultRegistry()->registerProvider(AwsBedrockProvider::class);
+AiClient::defaultRegistry()->registerProvider( AwsBedrockProvider::class );
 ```
 
 ### Generate Text
