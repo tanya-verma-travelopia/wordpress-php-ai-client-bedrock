@@ -55,6 +55,16 @@ class AwsBedrockIntegrationTest extends TestCase {
 	 */
 	private ?string $image_data_uri;
 
+	/**
+	 * Writes a line to stderr so it shows in test output.
+	 *
+	 * @param string $message The message to print.
+	 */
+	private static function log( string $message ): void {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Test output, no WordPress.
+		fwrite( STDERR, $message . "\n" );
+	}
+
 	protected function setUp(): void {
 		parent::setUp();
 
@@ -98,6 +108,7 @@ class AwsBedrockIntegrationTest extends TestCase {
 	 */
 	public function testModelListing(): void {
 		$models = AwsBedrockProvider::modelMetadataDirectory()->listModelMetadata();
+		self::log( '  Models found: ' . count( $models ) );
 		$this->assertNotEmpty( $models, 'No models returned from AWS Bedrock.' );
 	}
 
@@ -112,6 +123,7 @@ class AwsBedrockIntegrationTest extends TestCase {
 			->usingMaxTokens( 50 )
 			->generateText();
 
+		self::log( '  Response: ' . $text );
 		$this->assertNotEmpty( $text, 'Text generation returned empty response.' );
 	}
 
@@ -126,6 +138,7 @@ class AwsBedrockIntegrationTest extends TestCase {
 			->usingMaxTokens( 20 )
 			->generateText();
 
+		self::log( '  Response: ' . $text );
 		$this->assertNotEmpty( $text, 'Math question returned empty response.' );
 	}
 
@@ -142,6 +155,7 @@ class AwsBedrockIntegrationTest extends TestCase {
 			->usingMaxTokens( 100 )
 			->generateText();
 
+		self::log( '  Response: ' . $text );
 		$this->assertNotEmpty( $text, 'System instruction + temperature returned empty response.' );
 	}
 
@@ -156,6 +170,7 @@ class AwsBedrockIntegrationTest extends TestCase {
 			->usingMaxTokens( 30 )
 			->generateText();
 
+		self::log( '  Response: ' . $text );
 		$this->assertNotEmpty( $text, 'Counting test returned empty response.' );
 	}
 
@@ -183,6 +198,12 @@ class AwsBedrockIntegrationTest extends TestCase {
 		$candidates = $result->getCandidates();
 		$this->assertNotEmpty( $candidates, 'Candidates should not be empty.' );
 		$this->assertNotEmpty( $candidates[0]->getFinishReason()->value, 'Finish reason value should not be empty.' );
+
+		self::log( '  Response: ' . $result->toText() );
+		self::log( '  Tokens: ' . $token_usage->getPromptTokens() . ' in, ' . $token_usage->getCompletionTokens() . ' out, ' . $token_usage->getTotalTokens() . ' total' );
+		self::log( '  Provider: ' . $result->getProviderMetadata()->getName() );
+		self::log( '  Model: ' . $result->getModelMetadata()->getName() );
+		self::log( '  Finish reason: ' . $candidates[0]->getFinishReason()->value );
 	}
 
 	/**
@@ -197,6 +218,7 @@ class AwsBedrockIntegrationTest extends TestCase {
 			->usingMaxTokens( 50 )
 			->generateText();
 
+		self::log( '  Response: ' . $text );
 		$this->assertNotEmpty( $text, 'Stop sequences test returned empty response.' );
 	}
 
@@ -243,6 +265,13 @@ class AwsBedrockIntegrationTest extends TestCase {
 			}
 		}
 
+		foreach ( $parts as $part ) {
+			$fn_call = $part->getFunctionCall();
+			if ( null !== $fn_call ) {
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- Test output, no WordPress.
+				self::log( '  Tool call: ' . $fn_call->getName() . '(' . (string) json_encode( $fn_call->getArgs() ) . ')' );
+			}
+		}
 		$this->assertTrue( $has_tool_call, 'Model did not return a tool call.' );
 	}
 
@@ -274,6 +303,7 @@ class AwsBedrockIntegrationTest extends TestCase {
 			->usingMaxTokens( 30 )
 			->generateText();
 
+		self::log( '  Response: ' . $text );
 		$this->assertNotEmpty( $text, 'Image input test returned empty response.' );
 	}
 

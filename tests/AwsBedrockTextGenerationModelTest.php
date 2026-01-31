@@ -96,7 +96,7 @@ class AwsBedrockTextGenerationModelTest extends TestCase {
 						'outputTokens' => 5,
 						'totalTokens'  => 15,
 					],
-				]
+				],
 			),
 		);
 

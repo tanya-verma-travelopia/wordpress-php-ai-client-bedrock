@@ -98,7 +98,7 @@ class MockAwsBedrockTextGenerationModel extends AwsBedrockTextGenerationModel {
 	 *
 	 * @param list<Message> $prompt The prompt messages.
 	 *
-	 * @return array<string, mixed>
+	 * @return array<string, mixed> The converse params.
 	 */
 	public function exposePrepareConverseParams( array $prompt ): array {
 		return $this->prepareConverseParams( $prompt );
@@ -109,7 +109,7 @@ class MockAwsBedrockTextGenerationModel extends AwsBedrockTextGenerationModel {
 	 *
 	 * @param list<Message> $prompt The prompt messages.
 	 *
-	 * @return list<array<string, mixed>>
+	 * @return list<array<string, mixed>> The messages param.
 	 */
 	public function exposePrepareMessagesParam( array $prompt ): array {
 		return $this->prepareMessagesParam( $prompt );
@@ -120,7 +120,7 @@ class MockAwsBedrockTextGenerationModel extends AwsBedrockTextGenerationModel {
 	 *
 	 * @param File $file The file to prepare.
 	 *
-	 * @return array<string, mixed>
+	 * @return array<string, mixed> The file content.
 	 */
 	public function exposePrepareFileContent( File $file ): array {
 		return $this->prepareFileContent( $file );
@@ -153,7 +153,7 @@ class MockAwsBedrockTextGenerationModel extends AwsBedrockTextGenerationModel {
 	 *
 	 * @param list<FunctionDeclaration> $function_declarations The function declarations.
 	 *
-	 * @return list<array<string, mixed>>
+	 * @return list<array<string, mixed>> The function declarations.
 	 */
 	public function exposePrepareFunctionDeclarations( array $function_declarations ): array {
 		return $this->prepareFunctionDeclarations( $function_declarations );
