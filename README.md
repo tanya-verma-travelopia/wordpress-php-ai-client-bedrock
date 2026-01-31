@@ -1,4 +1,4 @@
-# PHP AI Client Bedrock
+# PHP AI Client AWS Bedrock Provider
 
 ![GitHub Actions](https://github.com/Aysnc-Labs/wordpress-php-ai-client-bedrock/actions/workflows/test.yml/badge.svg)
 ![Maintenance](https://img.shields.io/badge/Actively%20Maintained-yes-green.svg)
