@@ -28,8 +28,6 @@ use WordPress\AiClient\Tools\DTO\FunctionDeclaration;
 /**
  * Class for an AWS Bedrock text generation model.
  *
- * @since n.e.x.t
- *
  * @phpstan-type UsageData array{
  *     inputTokens?: int,
  *     outputTokens?: int,
@@ -53,8 +51,6 @@ use WordPress\AiClient\Tools\DTO\FunctionDeclaration;
 class AwsBedrockTextGenerationModel extends AbstractApiBasedModel implements TextGenerationModelInterface {
 	/**
 	 * {@inheritDoc}
-	 *
-	 * @since n.e.x.t
 	 */
 	public function getRequestAuthentication(): RequestAuthenticationInterface {
 		/*
@@ -70,8 +66,6 @@ class AwsBedrockTextGenerationModel extends AbstractApiBasedModel implements Tex
 
 	/**
 	 * {@inheritDoc}
-	 *
-	 * @since n.e.x.t
 	 */
 	final public function generateTextResult( array $prompt ): GenerativeAiResult {
 		$http_transporter = $this->getHttpTransporter();
@@ -105,8 +99,6 @@ class AwsBedrockTextGenerationModel extends AbstractApiBasedModel implements Tex
 	/**
 	 * Gets the AWS region from the model configuration.
 	 *
-	 * @since n.e.x.t
-	 *
 	 * @return string The AWS region, defaults to 'us-east-1' when not provided or set via environment.
 	 */
 	protected function getRegion(): string {
@@ -121,8 +113,6 @@ class AwsBedrockTextGenerationModel extends AbstractApiBasedModel implements Tex
 
 	/**
 	 * Prepares the given prompt and the model configuration into parameters for the Converse API.
-	 *
-	 * @since n.e.x.t
 	 *
 	 * @param list<Message> $prompt The prompt to generate text for.
 	 *
@@ -184,8 +174,6 @@ class AwsBedrockTextGenerationModel extends AbstractApiBasedModel implements Tex
 	/**
 	 * Prepares the messages parameter from the prompt messages.
 	 *
-	 * @since n.e.x.t
-	 *
 	 * @param list<Message> $prompt The prompt messages.
 	 *
 	 * @return list<array<string, mixed>> The formatted messages for the API.
@@ -237,8 +225,6 @@ class AwsBedrockTextGenerationModel extends AbstractApiBasedModel implements Tex
 	/**
 	 * Prepares file content for the API request.
 	 *
-	 * @since n.e.x.t
-	 *
 	 * @param File $file The file to prepare.
 	 *
 	 * @return array<string, mixed> The formatted file content.
@@ -288,8 +274,6 @@ class AwsBedrockTextGenerationModel extends AbstractApiBasedModel implements Tex
 	/**
 	 * Gets the image format from MIME type.
 	 *
-	 * @since n.e.x.t
-	 *
 	 * @param string $mime_type The MIME type.
 	 *
 	 * @return string The image format for Bedrock API.
@@ -307,8 +291,6 @@ class AwsBedrockTextGenerationModel extends AbstractApiBasedModel implements Tex
 
 	/**
 	 * Gets the document format from MIME type.
-	 *
-	 * @since n.e.x.t
 	 *
 	 * @param string $mime_type The MIME type.
 	 *
@@ -328,8 +310,6 @@ class AwsBedrockTextGenerationModel extends AbstractApiBasedModel implements Tex
 
 	/**
 	 * Prepares function declarations for the tool config.
-	 *
-	 * @since n.e.x.t
 	 *
 	 * @param list<FunctionDeclaration> $function_declarations The function declarations.
 	 *
@@ -355,8 +335,6 @@ class AwsBedrockTextGenerationModel extends AbstractApiBasedModel implements Tex
 
 	/**
 	 * Parses the API response to a GenerativeAiResult.
-	 *
-	 * @since n.e.x.t
 	 *
 	 * @param Response $response The HTTP response from the API.
 	 *
@@ -429,8 +407,6 @@ class AwsBedrockTextGenerationModel extends AbstractApiBasedModel implements Tex
 
 	/**
 	 * Maps the Bedrock stop reason to the SDK's FinishReasonEnum.
-	 *
-	 * @since n.e.x.t
 	 *
 	 * @param string $stop_reason The stop reason from Bedrock API.
 	 *

@@ -17,8 +17,6 @@ use WordPress\AiClient\Providers\Models\DTO\ModelMetadata;
 
 /**
  * Class for the AWS Bedrock provider.
- *
- * @since n.e.x.t
  */
 class AwsBedrockProvider extends AbstractApiProvider {
 	/**
@@ -37,8 +35,6 @@ class AwsBedrockProvider extends AbstractApiProvider {
 
 	/**
 	 * {@inheritDoc}
-	 *
-	 * @since n.e.x.t
 	 */
 	protected static function baseUrl(): string {
 		return static::controlPlaneUrl();
@@ -46,8 +42,6 @@ class AwsBedrockProvider extends AbstractApiProvider {
 
 	/**
 	 * Constructs a control plane URL for the given path and optional region.
-	 *
-	 * @since n.e.x.t
 	 *
 	 * @param string      $path   The path to append to the base URL. Default empty string.
 	 * @param string|null $region The AWS region to use, or null for default.
@@ -68,8 +62,6 @@ class AwsBedrockProvider extends AbstractApiProvider {
 	/**
 	 * Constructs a runtime URL for the given path and optional region.
 	 *
-	 * @since n.e.x.t
-	 *
 	 * @param string      $path   The path to append to the base URL. Default empty string.
 	 * @param string|null $region The AWS region to use, or null for default.
 	 *
@@ -89,8 +81,6 @@ class AwsBedrockProvider extends AbstractApiProvider {
 	/**
 	 * Constructs a control plane URL for the given path and optional region.
 	 *
-	 * @since n.e.x.t
-	 *
 	 * @param string      $path   The path to append to the base URL. Default empty string.
 	 * @param string|null $region The AWS region to use, or null for default.
 	 *
@@ -104,8 +94,6 @@ class AwsBedrockProvider extends AbstractApiProvider {
 	 * Resolves the AWS region from an explicit value, environment variable, or default.
 	 *
 	 * Priority: explicit param > AWS_BEDROCK_REGION > AWS_DEFAULT_REGION > 'us-east-1'.
-	 *
-	 * @since n.e.x.t
 	 *
 	 * @param string|null $region The explicit region to use, if provided.
 	 *
@@ -139,8 +127,6 @@ class AwsBedrockProvider extends AbstractApiProvider {
 
 	/**
 	 * {@inheritDoc}
-	 *
-	 * @since n.e.x.t
 	 */
 	protected static function createModel(
 		ModelMetadata $model_metadata,
@@ -162,8 +148,6 @@ class AwsBedrockProvider extends AbstractApiProvider {
 
 	/**
 	 * {@inheritDoc}
-	 *
-	 * @since n.e.x.t
 	 */
 	protected static function createProviderMetadata(): ProviderMetadata {
 		return new ProviderMetadata(
@@ -177,8 +161,6 @@ class AwsBedrockProvider extends AbstractApiProvider {
 
 	/**
 	 * {@inheritDoc}
-	 *
-	 * @since n.e.x.t
 	 */
 	protected static function createProviderAvailability(): ProviderAvailabilityInterface {
 		// Check valid API access by attempting to list models.
@@ -189,8 +171,6 @@ class AwsBedrockProvider extends AbstractApiProvider {
 
 	/**
 	 * {@inheritDoc}
-	 *
-	 * @since n.e.x.t
 	 */
 	protected static function createModelMetadataDirectory(): ModelMetadataDirectoryInterface {
 		return new AwsBedrockModelMetadataDirectory();

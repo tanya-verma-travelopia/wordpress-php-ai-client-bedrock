@@ -21,8 +21,6 @@ use WordPress\AiClient\Providers\Models\Enums\OptionEnum;
 /**
  * Class for the AWS Bedrock model metadata directory.
  *
- * @since n.e.x.t
- *
  * @phpstan-type ModelSummary array{
  *     modelArn?: string,
  *     modelId: string,
@@ -42,8 +40,6 @@ use WordPress\AiClient\Providers\Models\Enums\OptionEnum;
 class AwsBedrockModelMetadataDirectory extends AbstractApiBasedModelMetadataDirectory {
 	/**
 	 * {@inheritDoc}
-	 *
-	 * @since n.e.x.t
 	 */
 	public function getRequestAuthentication(): RequestAuthenticationInterface {
 		/*
@@ -59,8 +55,6 @@ class AwsBedrockModelMetadataDirectory extends AbstractApiBasedModelMetadataDire
 
 	/**
 	 * {@inheritDoc}
-	 *
-	 * @since n.e.x.t
 	 *
 	 * @return array<string, ModelMetadata> Map of model ID to model metadata.
 	 */
@@ -81,8 +75,6 @@ class AwsBedrockModelMetadataDirectory extends AbstractApiBasedModelMetadataDire
 
 	/**
 	 * Parses the API response to a list of model metadata.
-	 *
-	 * @since n.e.x.t
 	 *
 	 * @param Response $response The HTTP response from the list models API.
 	 *
@@ -124,8 +116,6 @@ class AwsBedrockModelMetadataDirectory extends AbstractApiBasedModelMetadataDire
 	/**
 	 * Infers model capabilities from the model data.
 	 *
-	 * @since n.e.x.t
-	 *
 	 * @param ModelSummary $model_data The model data from the API.
 	 *
 	 * @return list<CapabilityEnum> The inferred capabilities.
@@ -156,8 +146,6 @@ class AwsBedrockModelMetadataDirectory extends AbstractApiBasedModelMetadataDire
 
 	/**
 	 * Gets the supported options for a model based on its capabilities.
-	 *
-	 * @since n.e.x.t
 	 *
 	 * @param ModelSummary $model_data The model data from the API.
 	 *
