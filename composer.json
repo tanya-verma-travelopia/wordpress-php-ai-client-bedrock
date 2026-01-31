@@ -1,0 +1,46 @@
+{
+  "name": "aysnc/wordpress-php-ai-client-bedrock",
+  "description": "AWS Bedrock provider for the WordPress PHP AI Client SDK.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Aysnc",
+      "homepage": "https://aysnc.dev"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Aysnc\\WordPress\\PhpAiClientBedrock\\": "src"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Aysnc\\WordPress\\PhpAiClientBedrock\\Tests\\": "tests"
+    }
+  },
+  "require": {
+    "php": "^8.3",
+    "wordpress/php-ai-client": "^0.4"
+  },
+  "require-dev": {
+    "aysnc/wordpress-php-cs-fixer": "^0.3.0",
+    "aysnc/wordpress-phpcs": "^0.1.0",
+    "squizlabs/php_codesniffer": "^3.13.5",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^9.6",
+    "yoast/phpunit-polyfills": "^2.0"
+  },
+  "scripts": {
+    "lint": "phpcs",
+    "format": "vendor/bin/php-cs-fixer fix",
+    "static-analysis": "phpstan analyse -c phpstan.neon --memory-limit=512M",
+    "test": "phpunit"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "php-http/discovery": true
+    }
+  }
+}
