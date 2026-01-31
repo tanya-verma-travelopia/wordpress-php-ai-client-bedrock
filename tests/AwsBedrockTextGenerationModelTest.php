@@ -1,9 +1,10 @@
 <?php
 
-declare(strict_types=1);
+declare( strict_types = 1 );
 
 namespace Aysnc\WordPress\PhpAiClientBedrock\Tests;
 
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use WordPress\AiClient\Common\Exception\InvalidArgumentException;
 use WordPress\AiClient\Files\DTO\File;
@@ -25,53 +26,45 @@ use WordPress\AiClient\Tools\DTO\FunctionDeclaration;
  * @covers \Aysnc\WordPress\PhpAiClientBedrock\AwsBedrockTextGenerationModel
  */
 class AwsBedrockTextGenerationModelTest extends TestCase {
+	/** @var ModelMetadata&MockObject */
+	private $model_metadata;
 
-	/**
-	 * @var ModelMetadata&\PHPUnit\Framework\MockObject\MockObject
-	 */
-	private $modelMetadata;
+	/** @var ProviderMetadata&MockObject */
+	private $provider_metadata;
 
-	/**
-	 * @var ProviderMetadata&\PHPUnit\Framework\MockObject\MockObject
-	 */
-	private $providerMetadata;
+	/** @var HttpTransporterInterface&MockObject */
+	private $mock_http_transporter;
 
-	/**
-	 * @var HttpTransporterInterface&\PHPUnit\Framework\MockObject\MockObject
-	 */
-	private $mockHttpTransporter;
-
-	/**
-	 * @var RequestAuthenticationInterface&\PHPUnit\Framework\MockObject\MockObject
-	 */
-	private $mockRequestAuthentication;
+	/** @var RequestAuthenticationInterface&MockObject */
+	private $mock_request_authentication;
 
 	protected function setUp(): void {
 		parent::setUp();
 
-		$this->modelMetadata = $this->createMock( ModelMetadata::class );
-		$this->modelMetadata->method( 'getId' )->willReturn( 'anthropic.claude-3-5-sonnet-20241022-v2:0' );
-		$this->providerMetadata = $this->createMock( ProviderMetadata::class );
-		$this->providerMetadata->method( 'getName' )->willReturn( 'AWS Bedrock' );
-		$this->mockHttpTransporter       = $this->createMock( HttpTransporterInterface::class );
-		$this->mockRequestAuthentication = $this->createMock( RequestAuthenticationInterface::class );
+		$this->model_metadata = $this->createMock( ModelMetadata::class );
+		$this->model_metadata->method( 'getId' )->willReturn( 'anthropic.claude-3-5-sonnet-20241022-v2:0' );
+		$this->provider_metadata = $this->createMock( ProviderMetadata::class );
+		$this->provider_metadata->method( 'getName' )->willReturn( 'AWS Bedrock' );
+		$this->mock_http_transporter       = $this->createMock( HttpTransporterInterface::class );
+		$this->mock_request_authentication = $this->createMock( RequestAuthenticationInterface::class );
 	}
 
 	/**
 	 * Creates a mock instance of AwsBedrockTextGenerationModel.
 	 *
-	 * @param ModelConfig|null $modelConfig
+	 * @param ModelConfig|null $model_config The model config.
+	 *
 	 * @return MockAwsBedrockTextGenerationModel
 	 */
-	private function createModel( ?ModelConfig $modelConfig = null ): MockAwsBedrockTextGenerationModel {
+	private function createModel( ?ModelConfig $model_config = null ): MockAwsBedrockTextGenerationModel {
 		$model = new MockAwsBedrockTextGenerationModel(
-			$this->modelMetadata,
-			$this->providerMetadata,
-			$this->mockHttpTransporter,
-			$this->mockRequestAuthentication
+			$this->model_metadata,
+			$this->provider_metadata,
+			$this->mock_http_transporter,
+			$this->mock_request_authentication,
 		);
-		if ( $modelConfig ) {
-			$model->setConfig( $modelConfig );
+		if ( $model_config ) {
+			$model->setConfig( $model_config );
 		}
 		return $model;
 	}
@@ -82,34 +75,37 @@ class AwsBedrockTextGenerationModelTest extends TestCase {
 	 * @return void
 	 */
 	public function testGenerateTextResultSuccess(): void {
-		$prompt   = array( new Message( MessageRoleEnum::user(), array( new MessagePart( 'Hello' ) ) ) );
+		$prompt   = [ new Message( MessageRoleEnum::user(), [ new MessagePart( 'Hello' ) ] ) ];
 		$response = new Response(
 			200,
-			array(),
-			(string) json_encode( array(
-				'output'     => array(
-					'message' => array(
-						'role'    => 'assistant',
-						'content' => array(
-							array( 'text' => 'Hi there!' ),
-						),
-					),
-				),
-				'stopReason' => 'end_turn',
-				'usage'      => array(
-					'inputTokens'  => 10,
-					'outputTokens' => 5,
-					'totalTokens'  => 15,
-				),
-			) )
+			[],
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- No WordPress in unit tests.
+			(string) json_encode(
+				[
+					'output'     => [
+						'message' => [
+							'role'    => 'assistant',
+							'content' => [
+								[ 'text' => 'Hi there!' ],
+							],
+						],
+					],
+					'stopReason' => 'end_turn',
+					'usage'      => [
+						'inputTokens'  => 10,
+						'outputTokens' => 5,
+						'totalTokens'  => 15,
+					],
+				]
+			),
 		);
 
-		$this->mockRequestAuthentication
+		$this->mock_request_authentication
 			->expects( $this->once() )
 			->method( 'authenticateRequest' )
 			->willReturnArgument( 0 );
 
-		$this->mockHttpTransporter
+		$this->mock_http_transporter
 			->expects( $this->once() )
 			->method( 'send' )
 			->willReturn( $response );
@@ -132,15 +128,15 @@ class AwsBedrockTextGenerationModelTest extends TestCase {
 	 * @return void
 	 */
 	public function testGenerateTextResultApiFailure(): void {
-		$prompt   = array( new Message( MessageRoleEnum::user(), array( new MessagePart( 'Hello' ) ) ) );
-		$response = new Response( 400, array(), '{"message": "Invalid request"}' );
+		$prompt   = [ new Message( MessageRoleEnum::user(), [ new MessagePart( 'Hello' ) ] ) ];
+		$response = new Response( 400, [], '{"message": "Invalid request"}' );
 
-		$this->mockRequestAuthentication
+		$this->mock_request_authentication
 			->expects( $this->once() )
 			->method( 'authenticateRequest' )
 			->willReturnArgument( 0 );
 
-		$this->mockHttpTransporter
+		$this->mock_http_transporter
 			->expects( $this->once() )
 			->method( 'send' )
 			->willReturn( $response );
@@ -184,7 +180,7 @@ class AwsBedrockTextGenerationModelTest extends TestCase {
 	 * @return void
 	 */
 	public function testPrepareConverseParamsBasic(): void {
-		$prompt = array( new Message( MessageRoleEnum::user(), array( new MessagePart( 'Hello' ) ) ) );
+		$prompt = [ new Message( MessageRoleEnum::user(), [ new MessagePart( 'Hello' ) ] ) ];
 		$model  = $this->createModel();
 
 		$params = $model->exposePrepareConverseParams( $prompt );
@@ -207,7 +203,7 @@ class AwsBedrockTextGenerationModelTest extends TestCase {
 	 * @return void
 	 */
 	public function testPrepareConverseParamsWithSystemInstruction(): void {
-		$prompt = array( new Message( MessageRoleEnum::user(), array( new MessagePart( 'Hello' ) ) ) );
+		$prompt = [ new Message( MessageRoleEnum::user(), [ new MessagePart( 'Hello' ) ] ) ];
 		$config = new ModelConfig();
 		$config->setSystemInstruction( 'You are a helpful assistant.' );
 
@@ -227,12 +223,12 @@ class AwsBedrockTextGenerationModelTest extends TestCase {
 	 * @return void
 	 */
 	public function testPrepareConverseParamsWithInferenceConfig(): void {
-		$prompt = array( new Message( MessageRoleEnum::user(), array( new MessagePart( 'Hello' ) ) ) );
+		$prompt = [ new Message( MessageRoleEnum::user(), [ new MessagePart( 'Hello' ) ] ) ];
 		$config = new ModelConfig();
 		$config->setMaxTokens( 1000 );
 		$config->setTemperature( 0.7 );
 		$config->setTopP( 0.9 );
-		$config->setStopSequences( array( 'STOP', 'END' ) );
+		$config->setStopSequences( [ 'STOP', 'END' ] );
 
 		$model  = $this->createModel( $config );
 		$params = $model->exposePrepareConverseParams( $prompt );
@@ -243,7 +239,7 @@ class AwsBedrockTextGenerationModelTest extends TestCase {
 		$this->assertEquals( 1000, $inference_config['maxTokens'] );
 		$this->assertEquals( 0.7, $inference_config['temperature'] );
 		$this->assertEquals( 0.9, $inference_config['topP'] );
-		$this->assertEquals( array( 'STOP', 'END' ), $inference_config['stopSequences'] );
+		$this->assertEquals( [ 'STOP', 'END' ], $inference_config['stopSequences'] );
 	}
 
 	/**
@@ -252,20 +248,20 @@ class AwsBedrockTextGenerationModelTest extends TestCase {
 	 * @return void
 	 */
 	public function testPrepareConverseParamsWithFunctionDeclarations(): void {
-		$prompt       = array( new Message( MessageRoleEnum::user(), array( new MessagePart( 'What is the weather?' ) ) ) );
-		$config       = new ModelConfig();
-		$functionDecl = new FunctionDeclaration(
+		$prompt        = [ new Message( MessageRoleEnum::user(), [ new MessagePart( 'What is the weather?' ) ] ) ];
+		$config        = new ModelConfig();
+		$function_decl = new FunctionDeclaration(
 			'get_weather',
 			'Gets the weather for a location',
-			array(
+			[
 				'type'       => 'object',
-				'properties' => array(
-					'location' => array( 'type' => 'string' ),
-				),
-				'required'   => array( 'location' ),
-			)
+				'properties' => [
+					'location' => [ 'type' => 'string' ],
+				],
+				'required'   => [ 'location' ],
+			],
 		);
-		$config->setFunctionDeclarations( array( $functionDecl ) );
+		$config->setFunctionDeclarations( [ $function_decl ] );
 
 		$model  = $this->createModel( $config );
 		$params = $model->exposePrepareConverseParams( $prompt );

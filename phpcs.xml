@@ -3,4 +3,5 @@
 	<rule ref="Aysnc-WordPress"/>
 
 	<file>./src</file>
+	<file>./tests</file>
 </ruleset>

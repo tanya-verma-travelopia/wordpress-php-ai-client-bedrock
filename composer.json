@@ -35,7 +35,8 @@
     "lint": "phpcs",
     "format": "vendor/bin/php-cs-fixer fix",
     "static-analysis": "phpstan analyse -c phpstan.neon --memory-limit=512M",
-    "test": "phpunit"
+    "test": "phpunit",
+    "test-integration": "phpunit --group integration"
   },
   "config": {
     "allow-plugins": {
