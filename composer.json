@@ -20,14 +20,14 @@
     }
   },
   "require": {
-    "php": "^8.3",
-    "wordpress/php-ai-client": "^0.4"
+    "php": "^8.3"
   },
   "require-dev": {
     "aysnc/wordpress-php-cs-fixer": "^0.3.0",
     "aysnc/wordpress-phpcs": "^0.1.0",
     "guzzlehttp/psr7": "^1.0 || ^2.0",
     "php-http/curl-client": "^2.0",
+    "wordpress/php-ai-client": "^0.4",
     "squizlabs/php_codesniffer": "^3.13.5",
     "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^9.6",

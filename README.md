@@ -3,14 +3,16 @@
 ![GitHub Actions](https://github.com/Aysnc-Labs/wordpress-php-ai-client-bedrock/actions/workflows/test.yml/badge.svg)
 ![Maintenance](https://img.shields.io/badge/Actively%20Maintained-yes-green.svg)
 
-AWS Bedrock provider for the [WordPress PHP AI Client](https://github.com/WordPress/php-ai-client) SDK.
+AWS Bedrock provider for the WordPress PHP AI Client framework, which ships in WordPress core as of WordPress 7.0.
 
 This package was [originally contributed](https://github.com/WordPress/php-ai-client/pull/181) to the core PHP AI Client repository. The WordPress team is [decoupling all providers](https://github.com/WordPress/php-ai-client/pull/181#issuecomment-2915891498) into standalone packages ahead of WordPress 7.0 core integration, so this provider is maintained here as an independent Composer library.
 
 ## Requirements
 
 - PHP 8.3+
-- [wordpress/php-ai-client](https://github.com/WordPress/php-ai-client) ^0.4
+- WordPress 7.0+ (provides the `WordPress\AiClient` framework in core)
+
+> **Note:** Do **not** add `wordpress/php-ai-client` to your project's `composer.json` when running WordPress 7.0+. WordPress 7.0 ships the same `WordPress\AiClient` namespace in core — having both present causes a fatal class declaration conflict on boot.
 
 ## Installation
 
